@@ -67,6 +67,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/report_template.docx
+    - assets/branding/logo.png
 
   # To add assets to your application, add an assets section, like this:
   # assets:

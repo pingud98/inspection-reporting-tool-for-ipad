@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/report.dart';
 import '../services/report_store.dart';
 import '../services/storage_persistence.dart';
+import '../widgets/branded_title.dart';
 import 'report_editor_screen.dart';
 
 /// Lists all saved inspection reports, most recently updated first.
@@ -216,7 +217,7 @@ class _ReportListScreenState extends State<ReportListScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Inspection Reports'),
+        title: const BrandedTitle('Inspection Reports'),
         actions: [
           IconButton(
             onPressed: _editProfile,

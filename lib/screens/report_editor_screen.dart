@@ -9,6 +9,7 @@ import '../models/report.dart';
 import '../services/docx_exporter.dart';
 import '../services/report_store.dart';
 import '../services/share_service.dart';
+import '../widgets/branded_title.dart';
 import 'annotate_photo_screen.dart';
 
 /// Edits one inspection report following the EP Word template: visit details,
@@ -655,7 +656,7 @@ class _ReportEditorScreenState extends State<ReportEditorScreen> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Safety visit report'),
+          title: const BrandedTitle('Safety visit report'),
           actions: [
             IconButton(
               onPressed: _exporting ? null : _exportAndEmail,

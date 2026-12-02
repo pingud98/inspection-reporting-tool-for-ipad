@@ -22,6 +22,7 @@ Currently built as a **Flutter web app** (used in Safari / added to the Home Scr
 | `lib/services/docx_exporter.dart` | Fills `assets/report_template.docx` (placeholders, repeated sections/rows, photos) |
 | `lib/services/share_service.dart` | Share sheet / download fallback |
 | `lib/screens/` | List, editor, photo annotation screens |
+| `assets/branding/logo.png` | App-bar logo (CERN EP: replace with your own, see Licence) |
 | `tool/make_template.py` | Builds `assets/report_template.docx` from the original Word template |
 | `tool/make_certs.sh` | Creates a private, IP-constrained CA + server certificate (never committed) |
 | `tool/serve_https.py` | Hardened static HTTPS server + one-time CA setup page |
@@ -76,4 +77,8 @@ python3 tool/make_template.py templates/EP_Inspection_report_template2.docx asse
 - Backup/restore of all reports; optional app lock
 
 ## Licence
-Code: [MIT](LICENSE). The Word templates and the logos in them are not covered by the code licence; see [NOTICE](NOTICE).
+Code: [MIT](LICENSE). The Word templates, the app logo and the logos in the templates are not covered by the code licence; see [NOTICE](NOTICE).
+
+### Logos: bring your own
+The CERN logo, and the CERN EP and HSE logos (in `assets/branding/logo.png` and the Word templates), belong to CERN and may only be used by CERN. If you reuse this app, bring your own logo:
+replace `assets/branding/logo.png` (shown in the app bar; a square PNG with a transparent background works best) and the logos in your own Word template, then regenerate `assets/report_template.docx` as described above.

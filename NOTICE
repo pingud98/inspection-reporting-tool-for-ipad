@@ -1,9 +1,14 @@
 The MIT licence in LICENSE covers the source code of this repository.
 
-It does NOT cover the Word templates
-  templates/EP_Inspection_report_template2.docx
-  assets/report_template.docx
-or the logos embedded in them (CERN, HSE, EP), which remain the property of
-their respective owners. They are included so the app produces reports in the
-expected format; replace them with your own template to reuse the app
-elsewhere (see "Updating the Word template" in README.md).
+It does NOT cover:
+  - the Word templates
+      templates/EP_Inspection_report_template2.docx
+      assets/report_template.docx
+  - the app logo
+      assets/branding/logo.png
+  - the logos embedded in the templates (CERN, HSE, EP).
+
+These logos belong to CERN and may only be used by CERN. They are included so
+the app produces reports in the expected format. If you reuse this app, bring
+your own logo and template (see "Logos: bring your own" and "Updating the
+Word template" in README.md).
