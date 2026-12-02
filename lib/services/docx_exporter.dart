@@ -217,7 +217,7 @@ Uint8List buildDocx(Uint8List template, Report r, Map<String, DocxPhoto> photos)
   final values = {
     'title': subject.isEmpty ? 'Safety visit SUMMARY' : '$subject: safety visit SUMMARY',
     'reference_documents': r.referenceDocuments,
-    'safety_rules': r.safetyRules,
+    'safety_rules': r.safetyRulesText,
     'reference_number': r.referenceNumber,
     'edms_number': r.edmsNumber,
     'prepared_by': r.group.trim().isEmpty ? r.inspector : '${r.inspector} (${r.group.trim()})',

@@ -10,6 +10,7 @@ import '../services/docx_exporter.dart';
 import '../services/report_store.dart';
 import '../services/share_service.dart';
 import '../widgets/branded_title.dart';
+import '../widgets/safety_rules_picker.dart';
 import 'annotate_photo_screen.dart';
 
 /// Edits one inspection report following the EP Word template: visit details,
@@ -1169,7 +1170,7 @@ class _ReportEditorScreenState extends State<ReportEditorScreen> {
         style: theme.textTheme.titleLarge,
       ),
       subtitle: const Text(
-        'Prepared by, EDMS N°, references, distribution',
+        'Prepared by, EDMS N°, references, distribution, safety rules',
       ),
       children: [
         TextField(
@@ -1241,18 +1242,10 @@ class _ReportEditorScreenState extends State<ReportEditorScreen> {
           ),
         ),
         const SizedBox(height: 16),
-        TextField(
-          controller: _safetyRulesController,
-          minLines: 2,
-          maxLines: 6,
-          keyboardType: TextInputType.multiline,
-          textCapitalization: TextCapitalization.sentences,
-          decoration: const InputDecoration(
-            labelText: 'Safety rules/codes',
-            hintText: 'e.g. CERN Code C1 (electrical safety)',
-            alignLabelWithHint: true,
-            border: OutlineInputBorder(),
-          ),
+        SafetyRulesPicker(
+          selected: widget.report.cernRules,
+          otherController: _safetyRulesController,
+          onChanged: _onFieldChanged,
         ),
       ],
     );

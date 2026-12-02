@@ -28,7 +28,8 @@ void main() {
       ..location = 'Building 1 Room 001'
       ..participants = 'A. Martin\nB. Dupont'
       ..referenceDocuments = 'EDMS folder CERN-0000012345'
-      ..safetyRules = 'CERN Code C1 (electrical safety)'
+      ..cernRules = ['Code C-1 – Electrical Safety Code (1990)', 'SR-C – Chemical Agents']
+      ..safetyRules = 'IEC 60204-1'
       ..edmsNumber = '3531721'
       ..distribution = 'EP-SO, ALICE GLIMOS'
       ..visitType = VisitType.followUp
@@ -53,7 +54,7 @@ void main() {
     final bytes = buildDocx(Uint8List.fromList(template), r, photos);
 
     final zip = ZipDecoder().decodeBytes(bytes);
-    String part(String n) => String.fromCharCodes(zip.findFile(n)!.content as List<int>);
+    String part(String n) => utf8.decode(zip.findFile(n)!.content as List<int>);
     final doc = part('word/document.xml');
 
     expect(doc, isNot(contains(RegExp(r'\{\{[A-Za-z_]+\}\}'))), reason: 'all placeholders filled');
@@ -61,6 +62,9 @@ void main() {
     expect(doc, contains('A. Inspector (EP-DI-SO)'));
     expect(doc, contains('02/12/2026'));
     expect(doc, contains('16/12/2026'), reason: 'inspection date + 2 weeks');
+    const br = '</w:t><w:br/><w:t xml:space="preserve">';
+    expect(doc, contains('Code C-1 – Electrical Safety Code (1990)${br}SR-C – Chemical Agents${br}IEC 60204-1'));
+    expect(Report.fromJson(r.toJson()).cernRules, r.cernRules);
     expect(doc, contains('End of YETS'));
     expect(doc, contains('Electrical observations'));
     expect(doc, contains('Fire observations'));

@@ -9,6 +9,7 @@ Currently built as a **Flutter web app** (used in Safari / added to the Home Scr
 - Follows the EP **"Rapport – Safety Visit"** Word template (`templates/EP_Inspection_report_template2.docx`):
   title, documentation & traceability table, Context, any number of "*type* observations" sections (image + description), Actions table, "Ends."
 - Fields: Prepared by + Group (from a per-device inspector profile), N° de référence, EDMS N°, Distribution, Reference documents, Safety rules/codes, Experiment/Lab, Location, Date (today by default), Participants, visit type + Context, observation sections, actions (Action / Responsible / Deadline)
+- Safety rules/codes: pick CERN rules in force by domain (SR, GSI, SSI and the pre-2006 Codes, IS and NS not yet replaced; no guidelines or forms), remove them with ✕, and type other standards (IEC, EN, ISO...) as free text
 - Apple Pencil handwriting → text in every field (iPadOS Scribble)
 - Photos from the camera or library, with descriptions; draw on photos with the Pencil (pressure-sensitive, palm rejection, undo). Photos are 10 cm on their long edge in the report.
 - Export: fills the Word template → iPad Share sheet → Mail.
@@ -23,6 +24,8 @@ Currently built as a **Flutter web app** (used in Safari / added to the Home Scr
 | `lib/services/share_service.dart` | Share sheet / download fallback |
 | `lib/screens/` | List, editor, photo annotation screens |
 | `assets/branding/logo.png` | App-bar logo (CERN EP: replace with your own, see Licence) |
+| `lib/data/cern_safety_rules.dart` | CERN safety domains and rules in force (generated) |
+| `tool/fetch_cern_safety_rules.py` | Regenerates that list from the CERN HSE site |
 | `tool/make_template.py` | Builds `assets/report_template.docx` from the original Word template |
 | `tool/make_certs.sh` | Creates a private, IP-constrained CA + server certificate (never committed) |
 | `tool/serve_https.py` | Hardened static HTTPS server + one-time CA setup page |
@@ -70,6 +73,13 @@ On each iPad open `http://<server-ip>:8080/` and follow the steps (see [USER_GUI
 Edit the original in `templates/`, then regenerate the app's master (it locates paragraphs by Word's `w14:paraId`, so keep the edited paragraphs' IDs or update the script):
 ```bash
 python3 tool/make_template.py templates/EP_Inspection_report_template2.docx assets/report_template.docx
+```
+
+## Updating the CERN safety rules list
+The list comes from [hse.cern/safety-rules](https://hse.cern/safety-rules/). To refresh it (reports keep the rules already picked):
+```bash
+python3 tool/fetch_cern_safety_rules.py   # rewrites lib/data/cern_safety_rules.dart
+git diff lib/data/                        # review, then rebuild
 ```
 
 ## Roadmap

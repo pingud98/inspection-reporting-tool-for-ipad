@@ -139,7 +139,9 @@ class Report {
   String location;
   String participants;
   String referenceDocuments; // EDMS safety file folder
-  String safetyRules; // e.g. CERN Code C1 (electrical safety)
+  /// CERN safety rules picked from the list, as "REF – Title" lines.
+  List<String> cernRules;
+  String safetyRules; // other standards, free text (e.g. IEC 60204-1)
   String referenceNumber; // "N° de référence"
   String edmsNumber;
   String distribution;
@@ -163,6 +165,7 @@ class Report {
     this.location = '',
     this.participants = '',
     this.referenceDocuments = '',
+    List<String>? cernRules,
     this.safetyRules = '',
     this.referenceNumber = defaultReferenceNumber,
     this.edmsNumber = '',
@@ -175,7 +178,8 @@ class Report {
     required this.createdAt,
     required this.updatedAt,
   })  : sections = sections ?? [],
-        actions = actions ?? [];
+        actions = actions ?? [],
+        cernRules = cernRules ?? [];
 
   /// A new report pre-filled with the device's inspector profile.
   factory Report.newDraft({String inspector = '', String group = defaultGroup}) {
@@ -204,6 +208,13 @@ class Report {
   /// Title shown in the report list.
   String get title => subject.isEmpty ? 'Untitled inspection' : subject;
 
+  /// "Safety rules/codes" as written in the report: the picked CERN rules,
+  /// then the free-text standards.
+  String get safetyRulesText => [
+        ...cernRules,
+        if (safetyRules.trim().isNotEmpty) safetyRules.trim(),
+      ].join('\n');
+
   /// Text for an action's deadline, resolving "inspection date + 2 weeks".
   String deadlineText(ActionItem a, String Function(DateTime) formatDate) => switch (a.deadlineKind) {
         DeadlineKind.beforeOperation => 'Before operation',
@@ -213,7 +224,7 @@ class Report {
       };
 
   Map<String, dynamic> toJson() => {
-        'version': 3,
+        'version': 4,
         'id': id,
         'inspector': inspector,
         'group': group,
@@ -222,6 +233,7 @@ class Report {
         'location': location,
         'participants': participants,
         'referenceDocuments': referenceDocuments,
+        'cernRules': cernRules,
         'safetyRules': safetyRules,
         'referenceNumber': referenceNumber,
         'edmsNumber': edmsNumber,
@@ -251,6 +263,7 @@ class Report {
       location: (j['location'] as String?) ?? '',
       participants: (j['participants'] as String?) ?? '',
       referenceDocuments: (j['referenceDocuments'] as String?) ?? '',
+      cernRules: ((j['cernRules'] as List?) ?? const []).whereType<String>().toList(),
       safetyRules: (j['safetyRules'] as String?) ?? '',
       referenceNumber: (j['referenceNumber'] as String?) ?? defaultReferenceNumber,
       edmsNumber: (j['edmsNumber'] as String?) ?? '',

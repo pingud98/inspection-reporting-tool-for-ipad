@@ -80,6 +80,31 @@ def run(page):
     # Documentation & traceability: at the top, expanded by default.
     fill("EDMS N°", "3531721")
     fill("Distribution", "EP-SO")
+
+    def pick(text):
+        """Choose an entry in an open dropdown menu."""
+        time.sleep(0.8)
+        for loc in (page.get_by_role("option", name=text), page.get_by_role("menuitem", name=text),
+                    page.get_by_role("button", name=text), page.get_by_text(text, exact=True)):
+            if loc.count() > 0:
+                find(page, loc.last).click()
+                time.sleep(0.8)
+                return
+        raise AssertionError(f"menu entry not found: {text}")
+
+    # Safety rules: pick by domain, remove one, add free-text standards.
+    find(page, page.get_by_text("All domains")).click()
+    pick("Electrical Safety (EL)")
+    find(page, page.get_by_text("Choose…")).click()
+    pick("Code C-1 – Electrical Safety Code (1990)")
+    find(page, page.get_by_text("Electrical Safety (EL)")).click()
+    pick("Chemical Safety (C)")
+    find(page, page.get_by_text("Choose…")).click()
+    pick("SR-C – Chemical Agents")
+    shot(page, "02c_safety_rules")
+    find(page, page.get_by_role("button", name="Remove SR-C – Chemical Agents")).click()
+    time.sleep(0.5)
+    fill("Other standards", "IEC 60204-1")
     shot(page, "02b_traceability")
     fill("Experiment / Lab / equipment", "ALICE ITS lab")
     fill("Location", "Building 1 Room 001")
@@ -156,8 +181,10 @@ def run(page):
     import zipfile
     xml = zipfile.ZipFile(OUT / d.suggested_filename).read("word/document.xml").decode()
     for expected in ("ALICE ITS lab: safety visit SUMMARY", "A. Inspector (EP-DI-SO)", "General observations",
-                     "Electrical observations", "Emergency stop not labelled.", "Label the emergency stop", "3531721"):
+                     "Electrical observations", "Emergency stop not labelled.", "Label the emergency stop", "3531721",
+                     "Code C-1 – Electrical Safety Code (1990)", "IEC 60204-1"):
         assert expected in xml, f"missing in docx: {expected}"
+    assert "SR-C – Chemical Agents" not in xml, "removed rule still in docx"
     print("DOCX CONTENT OK")
     time.sleep(1)
 
