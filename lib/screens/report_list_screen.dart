@@ -167,7 +167,7 @@ class _ReportListScreenState extends State<ReportListScreen> {
         title: const Text('Delete report?'),
         content: Text(
           '“${report.title}” and all of its photos will be deleted '
-          'permanently.',
+          'permanently from this device. Export it first if you need a copy.',
         ),
         actions: [
           TextButton(
@@ -297,7 +297,21 @@ class _ReportListScreenState extends State<ReportListScreen> {
               ),
               title: Text(report.title),
               subtitle: Text(_subtitleFor(report)),
-              trailing: const Icon(Icons.chevron_right),
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  IconButton(
+                    icon: const Icon(Icons.delete_outline),
+                    tooltip: 'Delete report',
+                    onPressed: () async {
+                      if (await _confirmDelete(report)) {
+                        await _deleteReport(report);
+                      }
+                    },
+                  ),
+                  const Icon(Icons.chevron_right),
+                ],
+              ),
               onTap: () => _openEditor(report),
             ),
           ),

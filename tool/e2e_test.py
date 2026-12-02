@@ -38,6 +38,11 @@ def find(page, locator, tries=25):
     raise AssertionError(f"not found on screen: {locator}")
 
 
+def listed(page, text):
+    """How many accessibility nodes show this text (as text or as a label)."""
+    return page.get_by_text(text).count() + page.locator(f'flt-semantics[aria-label*="{text}"]').count()
+
+
 def enable_semantics(page):
     page.wait_for_selector("flt-semantics-placeholder", state="attached", timeout=60000)
     time.sleep(2)
@@ -191,7 +196,36 @@ def run(page):
     page.reload()
     enable_semantics(page)
     shot(page, "08_list_after_reload")
-    print("LIST CONTAINS REPORT:", page.get_by_text("ALICE ITS lab").count() > 0)
+    assert listed(page, "ALICE ITS lab") > 0, "report missing after reload"
+    print("LIST CONTAINS REPORT: True")
+
+    # Delete with the row's delete button: Cancel keeps it, Delete removes it
+    # (and its photos: no image records left in IndexedDB).
+    page.get_by_role("button", name="Delete report").first.click()
+    time.sleep(0.8)
+    page.get_by_role("button", name="Cancel").click()
+    time.sleep(0.8)
+    assert listed(page, "ALICE ITS lab") > 0, "Cancel deleted the report"
+    page.get_by_role("button", name="Delete report").first.click()
+    time.sleep(0.8)
+    shot(page, "09_delete_confirm")
+    page.get_by_role("button", name="Delete", exact=True).click()
+    time.sleep(1.5)
+    assert listed(page, "ALICE ITS lab") == 0, "report still listed after delete"
+    counts = page.evaluate("""() => new Promise((ok, fail) => {
+        const r = indexedDB.open('inspection_reports');
+        r.onerror = fail;
+        r.onsuccess = () => {
+          const t = r.result.transaction(['reports', 'images']);
+          const a = t.objectStore('reports').count(), b = t.objectStore('images').count();
+          t.oncomplete = () => ok([a.result, b.result]);
+        };
+    })""")
+    assert counts == [0, 0], f"left in storage (reports, images): {counts}"
+    page.reload()
+    enable_semantics(page)
+    assert listed(page, "ALICE ITS lab") == 0, "report back after reload"
+    print("DELETE OK")
 
 
 with sync_playwright() as p:

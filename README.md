@@ -5,7 +5,7 @@ A Flutter app for writing safety-inspection reports on an iPad (Air 5th gen + Ap
 Currently built as a **Flutter web app** (used in Safari / added to the Home Screen); the same code will later be built as a native iPad app.
 
 ## Features
-- Report list (auto-saved on the device, newest first, swipe to delete)
+- Report list (auto-saved on the device, newest first); delete a report with its bin button or by swiping left
 - Follows the EP **"Rapport – Safety Visit"** Word template (`templates/EP_Inspection_report_template2.docx`):
   title, documentation & traceability table, Context, any number of "*type* observations" sections (image + description), Actions table, "Ends."
 - Fields: Prepared by + Group (from a per-device inspector profile), N° de référence, EDMS N°, Distribution, Reference documents, Safety rules/codes, Experiment/Lab, Location, Date (today by default), Participants, visit type + Context, observation sections, actions (Action / Responsible / Deadline)
