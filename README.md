@@ -91,4 +91,4 @@ Code: [MIT](LICENSE). The Word templates, the app logo and the logos in the temp
 
 ### Logos: bring your own
 The CERN logo, and the CERN EP and HSE logos (in `assets/branding/logo.png` and the Word templates), belong to CERN and may only be used by CERN. If you reuse this app, bring your own logo:
-replace `assets/branding/logo.png` (shown in the app bar; a square PNG with a transparent background works best) and the logos in your own Word template, then regenerate `assets/report_template.docx` as described above.
+replace `assets/branding/logo.png` (shown in the app bar; a square PNG with a transparent background works best), the browser icon and Home Screen icons in `web/favicon.png` and `web/icons/` and the logos in your own Word template, then regenerate `assets/report_template.docx` as described above.

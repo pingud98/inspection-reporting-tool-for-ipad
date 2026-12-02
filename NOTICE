@@ -4,8 +4,9 @@ It does NOT cover:
   - the Word templates
       templates/EP_Inspection_report_template2.docx
       assets/report_template.docx
-  - the app logo
+  - the app logo and the web icons made from it
       assets/branding/logo.png
+      web/favicon.png, web/icons/*.png
   - the logos embedded in the templates (CERN, HSE, EP).
 
 These logos belong to CERN and may only be used by CERN. They are included so
